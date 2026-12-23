@@ -1,5 +1,7 @@
 # Hush
 
+[![Download APK](https://img.shields.io/badge/Download-APK-3855A2?style=for-the-badge&logo=android&logoColor=white)](https://github.com/FrancisGiann/Hush/releases/latest)
+
 Hush is a Flutter and native Android optimizer for scheduling device settings, managing Private DNS, and running a temporary Cooldown session. Version 0.1.8 targets Android 8.0 and later.
 
 ## Features
