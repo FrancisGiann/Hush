@@ -1578,7 +1578,13 @@ String daySummary(int mask) => mask == 127
 String timeText(int n) =>
     '${(n ~/ 60).toString().padLeft(2, '0')}:${(n % 60).toString().padLeft(2, '0')}';
 String ruleSummary(Json p) => [
-  if (p['silent'] != 'keep') 'Silent ${p['silent']}',
+  if (p['silent'] != 'keep')
+    'Ringer ${switch (p['silent']) {
+      'on' => 'Silent',
+      'off' => 'Ring',
+      'vibrate' => 'Vibrate',
+      _ => 'Unavailable',
+    }}',
   if (p['network'] != 'keep') (p['network'] as String).toUpperCase(),
   if (p['limiter'] != 'keep') 'App limits ${p['limiter']}',
 ].join(' · ');
@@ -1948,7 +1954,7 @@ class _SetupScreenState extends State<SetupScreen> {
                   'Notification Policy Access',
                   e['policyAccess'] == true
                       ? 'Granted'
-                      : 'Required for Silent Mode',
+                      : 'Required for ringer rules',
                   'Open policy settings',
                   () => widget.act('policySettings'),
                 ),
@@ -2150,7 +2156,7 @@ class _ProfileEditorState extends State<ProfileEditor> {
   static const rules = {
     'silent': (
       'Silent Mode',
-      'Set the ringer to silent or normal.',
+      'Set the ringer to silent, vibrate, or ring.',
       Icons.volume_off_outlined,
     ),
     'network': (
@@ -2165,7 +2171,7 @@ class _ProfileEditorState extends State<ProfileEditor> {
     ),
   };
   static const options = {
-    'silent': {'on': 'On', 'off': 'Off'},
+    'silent': {'on': 'Silent', 'vibrate': 'Vibrate', 'off': 'Ring'},
     'network': {'5g': 'Prefer 5G', 'lte': 'Use LTE'},
     'limiter': {'on': 'Limit apps', 'off': 'Lift limits'},
   };

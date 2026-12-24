@@ -28,7 +28,7 @@ internal object AutomationEngine {
     private const val BOUNDARY = "app.hush.hush_preflight.BOUNDARY"
     private const val COOLDOWN_MS = 60_000L
     private val choices = mapOf(
-        "silent" to setOf("keep", "on", "off"),
+        "silent" to setOf("keep", "on", "off", "vibrate"),
         "network" to setOf("keep", "5g", "lte"),
         "limiter" to setOf("keep", "on", "off")
     )
@@ -355,9 +355,19 @@ internal object AutomationEngine {
         }
         val firstSilent = active.firstOrNull { it.optString("silent") != "keep" }
         if (firstSilent != null) {
+            val mode = when (firstSilent.optString("silent")) {
+                "on" -> AudioManager.RINGER_MODE_SILENT
+                "vibrate" -> AudioManager.RINGER_MODE_VIBRATE
+                else -> AudioManager.RINGER_MODE_NORMAL
+            }
+            val label = when (mode) {
+                AudioManager.RINGER_MODE_SILENT -> "Silent"
+                AudioManager.RINGER_MODE_VIBRATE -> "Vibrate"
+                else -> "Ring"
+            }
             if (!c.getSystemService(NotificationManager::class.java).isNotificationPolicyAccessGranted) {
-                profileResults[firstSilent.optString("id")]?.add("Silent · Blocked: grant Notification Policy access")
-            } else want("ringer|", if (firstSilent.optString("silent") == "on") "0" else "2", firstSilent.optString("id"))
+                profileResults[firstSilent.optString("id")]?.add("$label · Blocked: grant Notification Policy access")
+            } else want("ringer|", mode.toString(), firstSilent.optString("id"))
         }
         val firstNetwork = active.firstOrNull { it.optString("network") != "keep" }
         if (firstNetwork != null) {
@@ -426,7 +436,7 @@ internal object AutomationEngine {
                 val kind = key.substringBefore('|')
                 val w = wants[key]
                 val label = when (kind) {
-                    "ringer" -> "Silent"
+                    "ringer" -> "Ringer mode"
                     "network" -> if (w?.owner == "cooldown" || j.optJSONObject(key)?.optString("owner") == "cooldown") "LTE" else "Cellular"
                     "brightness" -> "Brightness"
                     "minRate", "peakRate" -> "Refresh rate"
@@ -563,7 +573,11 @@ internal object AutomationEngine {
     }
 
     private fun valid(kind: String, value: String): Boolean = when (kind) {
-        "ringer" -> value in setOf("0", "1", "2")
+        "ringer" -> value in setOf(
+            AudioManager.RINGER_MODE_SILENT.toString(),
+            AudioManager.RINGER_MODE_VIBRATE.toString(),
+            AudioManager.RINGER_MODE_NORMAL.toString()
+        )
         "brightness" -> value.toIntOrNull() in 10..246
         "minRate", "peakRate" -> value == "null" ||
             value.toDoubleOrNull()?.let { it.isFinite() && (it == 0.0 || it in 30.0..240.0) } == true

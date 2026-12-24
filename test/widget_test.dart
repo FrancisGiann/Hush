@@ -311,7 +311,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Smart 5G / LTE'), findsNothing);
     expect(find.textContaining('Select apps ('), findsNothing);
-    await tester.tap(find.text('Off').last);
+    await tester.tap(find.text('Ring').last);
     await tester.tap(find.text('Back'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Next'));
@@ -403,6 +403,64 @@ void main() {
     expect(result?['enabled'], false);
     expect(result?['days'], 31);
   });
+
+  testWidgets(
+    'Vibrate can be selected, reviewed, and saved for an automation',
+    (tester) async {
+      Json? result;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () async {
+                  result = await showModalBottomSheet<Json>(
+                    context: context,
+                    isScrollControlled: true,
+                    builder: (_) =>
+                        ProfileEditor(invoke: (method, [args]) async => null),
+                  );
+                },
+                child: const Text('Create'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Create'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Silent Mode'));
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Vibrate'));
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+      expect(find.text('Silent Mode · Vibrate'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), 'Vibration hours');
+      await tester.tap(find.text('Save automation'));
+      await tester.pumpAndSettle();
+
+      expect(result?['silent'], 'vibrate');
+      expect(
+        ruleSummary({
+          'silent': 'vibrate',
+          'network': 'keep',
+          'limiter': 'keep',
+        }),
+        'Ringer Vibrate',
+      );
+      expect(
+        ruleSummary({'silent': 'off', 'network': 'keep', 'limiter': 'keep'}),
+        'Ringer Ring',
+      );
+      expect(
+        ruleSummary({'silent': 'on', 'network': 'keep', 'limiter': 'keep'}),
+        'Ringer Silent',
+      );
+    },
+  );
 
   testWidgets('DNS provider can be saved without secure settings permission', (
     tester,
