@@ -2,11 +2,11 @@
 
 [![Download APK](https://img.shields.io/badge/Download-APK-3855A2?style=for-the-badge&logo=android&logoColor=white)](https://github.com/FrancisGiann/Hush/releases/latest)
 
-Hush is a Flutter and native Android optimizer for scheduling device settings, managing Private DNS, and running a temporary Cooldown session. Version 0.1.8 targets Android 8.0 and later.
+Hush is a Flutter and native Android optimizer for scheduling device settings, managing Private DNS, and running a temporary Cooldown session. Version 0.1.9 supports Android 8.0 and later.
 
 ## Features
 
-- **Automations** schedule silent mode, preferred 5G/LTE on the default data SIM, and background limits for selected apps. Rules can be edited, reordered, enabled, or run manually.
+- **Automations** schedule ringer mode (**Silent**, **Vibrate**, or **Ring**), preferred 5G/LTE on the default data SIM, and background limits for selected apps. Choose **Vibrate** for vibration without a ringtone. Rules can be edited, reordered, enabled, or run manually.
 - **Cooldown** attempts temporary dimming, 60 Hz refresh rate, LTE, Battery Saver, and Data Saver for 60 seconds. It requests cached-app cleanup once and reports individual results and restoration status.
 - **Private DNS** supports automatic, off, and provider hostnames, including presets and custom configurations. A Quick Settings tile can toggle the selected provider after permission is granted.
 - **Low battery** can prefer LTE at a configurable threshold. Cooldown also has a Quick Settings tile.
