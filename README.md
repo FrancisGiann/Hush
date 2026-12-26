@@ -4,6 +4,18 @@
 
 Hush is a Flutter and native Android optimizer for scheduling device settings, managing Private DNS, and running a temporary Cooldown session. Version 0.1.9 supports Android 8.0 and later.
 
+## Screenshots
+
+Captured from the Hush Flutter UI using sample device and automation data. Select an image to view it at full size.
+
+<table>
+  <tr>
+    <td align="center"><a href="docs/screenshots/dashboard.png"><img src="docs/screenshots/dashboard.png" alt="Hush dashboard with Cooldown, Private DNS, and scheduled automations" width="240"></a><br>Dashboard</td>
+    <td align="center"><a href="docs/screenshots/automation.png"><img src="docs/screenshots/automation.png" alt="New automation wizard with Silent Mode and Smart 5G / LTE selected" width="240"></a><br>Automation setup</td>
+    <td align="center"><a href="docs/screenshots/cooldown.png"><img src="docs/screenshots/cooldown.png" alt="Active Cooldown showing 42 seconds remaining and a sample battery temperature" width="240"></a><br>Active Cooldown</td>
+  </tr>
+</table>
+
 ## Features
 
 - **Automations** schedule ringer mode (**Silent**, **Vibrate**, or **Ring**), preferred 5G/LTE on the default data SIM, and background limits for selected apps. Choose **Vibrate** for vibration without a ringtone. Rules can be edited, reordered, enabled, or run manually.
